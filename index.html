@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zano Staking Calculator</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0a0a1a;color:#e0e0ff;font-family:system-ui,sans-serif;padding:20px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+  h1{color:#8a6cff;margin-bottom:8px;text-align:center}
+  .sub{color:#999;margin-bottom:20px;text-align:center;font-size:.9rem}
+  .card{background:#111128;border:1px solid #2a2a4a;border-radius:14px;padding:20px;width:100%;max-width:480px}
+  label{display:block;margin:12px 0 6px;font-size:.9rem;color:#bbb}
+  input{width:100%;padding:12px;background:#0d0d20;border:1px solid #333;border-radius:8px;color:#fff;font-size:1rem}
+  button{width:100%;margin-top:16px;padding:14px;background:#6c4cff;color:#fff;border:none;border-radius:8px;font-size:1rem;cursor:pointer}
+  .result{margin-top:18px;padding:14px;background:#0d0d20;border-radius:8px;line-height:1.6}
+  .note{margin-top:16px;font-size:.78rem;color:#777;text-align:center;max-width:480px}
+</style>
+</head>
+<body>
+  <h1>Zano Staking Calculator</h1>
+  <div class="sub">Estimate daily PoS rewards (approximate)</div>
+  <div class="card">
+    <label>Your Stake (ZANO)</label>
+    <input id="stake" type="number" step="any" placeholder="1000">
+
+    <label>Total Staked in Network (ZANO) — approximate</label>
+    <input id="total" type="number" step="any" placeholder="5000000">
+
+    <button onclick="calc()">Calculate</button>
+    <div id="out" class="result"></div>
+  </div>
+  <div class="note">
+    Based on ~720 ZANO/day total PoS emission (hybrid model).<br>
+    Real rewards depend on uptime, difficulty, and participation. This is only an estimate.
+  </div>
+<script>
+function calc() {
+  const stake = parseFloat(document.getElementById('stake').value);
+  const total = parseFloat(document.getElementById('total').value);
+  const out = document.getElementById('out');
+  if (!stake || !total || total <= 0) {
+    out.textContent = 'Enter both values';
+    return;
+  }
+  const daily = (720 * stake) / total;
+  const monthly = daily * 30;
+  const yearly = daily * 365;
+  const apr = (daily * 365 / stake) * 100;
+  out.innerHTML = `
+    <strong>Daily:</strong> ${daily.toFixed(4)} ZANO<br>
+    <strong>Monthly:</strong> ${monthly.toFixed(2)} ZANO<br>
+    <strong>Yearly:</strong> ${yearly.toFixed(2)} ZANO<br>
+    <strong>Approx. APR:</strong> ${apr.toFixed(2)}%
+  `;
+}
+</script>
+</body>
+</html>
